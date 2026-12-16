@@ -11,7 +11,9 @@ import {
   useTransform,
   type PanInfo,
 } from "motion/react";
+import Image from "next/image";
 import { useRef, useState } from "react";
+import portrait from "@/public/passenger/dian-prasetyo-portrait.webp";
 import { PlaneIcon } from "@/components/ui/plane-icon";
 import { journey } from "@/data/journey";
 import { site, socials } from "@/data/site";
@@ -104,6 +106,36 @@ function FlightTrack() {
   );
 }
 
+/** A passport-style photo of the passenger, held onto the stub by a paper clip. */
+function PassengerPhoto() {
+  return (
+    <div className="relative w-16 shrink-0 -rotate-3 md:w-full">
+      <div className="bg-white p-1 shadow-[0_6px_14px_-6px_rgb(25_34_74/0.45)] ring-1 ring-ink/10">
+        <Image
+          src={portrait}
+          alt={`Passport-style photo of ${site.name}`}
+          placeholder="blur"
+          draggable={false}
+          sizes="(min-width: 768px) 104px, 64px"
+          className="aspect-3/4 w-full object-cover"
+        />
+      </div>
+      {/* Paper clip over the top edge */}
+      <svg
+        aria-hidden
+        viewBox="0 0 16 44"
+        className="absolute -top-3 left-2 h-8 w-3 rotate-6 text-muted md:-top-4 md:left-3 md:h-11 md:w-4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      >
+        <path d="M5 30V8a4 4 0 0 1 8 0v26a6 6 0 0 1-12 0V12" />
+      </svg>
+    </div>
+  );
+}
+
 function Front({
   glare,
   glareOpacity,
@@ -161,11 +193,13 @@ function Front({
 
       {/* Stub */}
       <div className="relative flex items-center justify-between gap-4 border-t-2 border-dashed border-ink/30 p-5 md:w-36 md:flex-col md:items-start md:border-t-0 md:border-l-2">
-        <div className="space-y-3">
-          <Field label="Passenger">D. Prasetyo</Field>
-          <Field label="Boards">Now</Field>
+        <div className="flex items-center gap-4 md:w-full md:flex-col md:items-start md:gap-3">
+          <PassengerPhoto />
+          <Field label="Passenger" className="whitespace-nowrap">
+            D. Prasetyo
+          </Field>
         </div>
-        <div aria-hidden className="flex h-12 items-stretch gap-[2px] md:h-24 md:w-full">
+        <div aria-hidden className="flex h-12 items-stretch gap-[2px] md:h-12 md:w-full">
           {BARCODE.map((width, i) => (
             <span key={i} className="bg-ink" style={{ width }} />
           ))}
@@ -185,7 +219,7 @@ function Front({
         initial={{ opacity: 0, scale: 2.4, rotate: -24 }}
         animate={{ opacity: 0.9, scale: 1, rotate: -12 }}
         transition={{ delay: 3.7, type: "spring", stiffness: 420, damping: 16 }}
-        className="pointer-events-none absolute right-5 bottom-24 rounded-md border-[3px] border-double border-signal px-3 py-1.5 text-center font-mono text-[0.65rem] leading-tight font-bold tracking-[0.2em] text-signal uppercase md:top-[36%] md:right-4 md:bottom-auto"
+        className="pointer-events-none absolute right-5 bottom-24 rounded-md border-[3px] border-double border-signal px-3 py-1.5 text-center font-mono text-[0.65rem] leading-tight font-bold tracking-[0.2em] text-signal uppercase md:right-4 md:bottom-[4.25rem]"
       >
         Cleared for
         <br />
