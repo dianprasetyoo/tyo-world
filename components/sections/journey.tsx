@@ -169,7 +169,7 @@ function Stop({ stop, index, reached, onEnter }: StopProps) {
           ) : null}
           {stop.current ? (
             <span className="rounded-full bg-signal px-2.5 py-0.5 text-signal-ink">
-              You are here
+              I&rsquo;m here now
             </span>
           ) : null}
         </p>
