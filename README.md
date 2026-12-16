@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# tyo-world
 
-## Getting Started
+Personal website and portfolio of Dian Prasetyo, Senior Software Engineer (Frontend & Mobile). The career is told as a journey in chapters: a boarding-pass hero, a scroll-driven route of career chapters, a project index, and project pages with image galleries.
 
-First, run the development server:
+## Stack
+
+Next.js 16 (App Router, Cache Components) · React 19 · TypeScript · Tailwind CSS v4 · Motion · ESLint · Prettier
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Script              | Description                            |
+| ------------------- | -------------------------------------- |
+| `npm run dev`       | Start the dev server                   |
+| `npm run build`     | Production build                       |
+| `npm run start`     | Serve the production build             |
+| `npm run lint`      | ESLint                                 |
+| `npm run typecheck` | Generate route types and run `tsc`     |
+| `npm run format`    | Format with Prettier                   |
+| `npm run check`     | Lint, type-check, and check formatting |
 
-## Learn More
+## Editing content
 
-To learn more about Next.js, take a look at the following resources:
+All content lives in typed files under [`data/`](data):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `site.ts`: name, intro, contact details, split-flap words
+- `journey.ts`: career stops shown in the Journey section
+- `projects.ts`: portfolio projects
+- `skills.ts`: toolkit groups
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Adding a project
 
-## Deploy on Vercel
+1. Create `public/projects/<slug>/` and add images (PNG, JPG, WebP, or SVG).
+2. Append an entry to `projects` in `data/projects.ts`. List the images in `images`; the first one is the cover. Use `fit: "contain"` for portrait mobile screenshots.
+3. The detail page at `/projects/<slug>` is generated automatically.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See [AGENTS.md](AGENTS.md) for conventions and the design concept.
