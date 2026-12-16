@@ -12,7 +12,7 @@ export const stamps = {
     caption: "Hello, world",
     art: "sunrise",
     color: "horizon",
-    postmark: "Departed · Terminal Frontend · ",
+    postmark: "Departed · Software Engineer · ",
   },
   journey: {
     value: pad(journey.length),
@@ -22,7 +22,7 @@ export const stamps = {
   },
   toolkit: [
     { value: "6+", caption: "Years packed", art: "suitcase", color: "coral" },
-    { value: "Web", caption: "and mobile", art: "plane", color: "sky" },
+    { value: "API", caption: "Front to back", art: "plane", color: "sky" },
   ],
   notes: {
     value: pad(notes.length),

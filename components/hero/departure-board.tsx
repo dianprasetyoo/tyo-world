@@ -30,7 +30,7 @@ export function DepartureBoard() {
             · every chapter so far
           </span>
         </h2>
-        <p className="label text-paper/50">Terminal Frontend</p>
+        <p className="label text-paper/50">Software Engineer</p>
       </div>
 
       <table className="w-full border-separate border-spacing-y-2 text-[0.68rem] md:text-[clamp(0.75rem,1.1vw,1rem)]">
@@ -38,7 +38,7 @@ export function DepartureBoard() {
           <tr className="text-left label text-paper/50">
             <th className="pr-4 font-normal">Year</th>
             <th className="pr-4 font-normal">Destination</th>
-            <th className="hidden pr-4 font-normal md:table-cell">Carrier</th>
+            <th className="hidden pr-4 font-normal md:table-cell">Via</th>
             <th className="font-normal">
               <span className="hidden md:inline">Status</span>
             </th>

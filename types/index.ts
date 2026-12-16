@@ -7,6 +7,27 @@ export type ProjectImage = {
   caption?: string;
   /** "contain" suits portrait mobile screenshots; defaults to "cover". */
   fit?: "cover" | "contain";
+  /** Device drawn around a screenshot in the gallery. A set where every image is "phone" gets a taller stage. */
+  frame?: "phone" | "browser";
+  /** Pixel size of the file; a browser frame uses it to keep the screenshot's proportions. */
+  width?: number;
+  height?: number;
+  /** Tiny base64 preview shown blurred while the full image loads. */
+  blurDataURL?: string;
+};
+
+/** One app inside a project that ships several, such as a storefront, a partner portal, and an ERP. */
+export type ProjectApp = {
+  id: string;
+  name: string;
+  /** Short tab label for small screens. */
+  shortName: string;
+  /** Who uses the app. */
+  audience: string;
+  summary: string;
+  stack: string[];
+  highlights: string[];
+  images: ProjectImage[];
 };
 
 export type Project = {
@@ -22,8 +43,10 @@ export type Project = {
   summary: string;
   description: string[];
   highlights: string[];
-  /** The first image is used as the cover. */
+  /** The first image is used as the cover. Leave empty when the project has apps. */
   images: ProjectImage[];
+  /** Separate apps, each with its own gallery and details, shown as tabs. */
+  apps?: ProjectApp[];
   links?: { live?: string; repo?: string };
 };
 
@@ -39,7 +62,7 @@ export type JourneyStop = {
   chapter: string;
   role: string;
   org: string;
-  /** Short organization name for the departure board (max 12 characters). */
+  /** Where the chapter happened, campus or office, shown under "Via" on the board (max 12 characters). */
   carrier: string;
   notes: string[];
   tags: string[];

@@ -102,21 +102,21 @@ function MaskedWord({
 }
 
 /** Live viewport size, a small nod to the craft. Rendered after mount to avoid a hydration mismatch. */
-function ViewportReadout() {
-  const [size, setSize] = useState<string | null>(null);
+// function ViewportReadout() {
+//   const [size, setSize] = useState<string | null>(null);
 
-  useEffect(() => {
-    const update = () => setSize(`${window.innerWidth} × ${window.innerHeight}`);
-    const first = requestAnimationFrame(update);
-    window.addEventListener("resize", update);
-    return () => {
-      cancelAnimationFrame(first);
-      window.removeEventListener("resize", update);
-    };
-  }, []);
+//   useEffect(() => {
+//     const update = () => setSize(`${window.innerWidth} × ${window.innerHeight}`);
+//     const first = requestAnimationFrame(update);
+//     window.addEventListener("resize", update);
+//     return () => {
+//       cancelAnimationFrame(first);
+//       window.removeEventListener("resize", update);
+//     };
+//   }, []);
 
-  return <span className="tabular-nums">Viewport {size ?? "— × —"}</span>;
-}
+//   return <span className="tabular-nums">Viewport {size ?? "— × —"}</span>;
+// }
 
 const RUNWAY_LIGHTS = 32;
 
@@ -181,8 +181,8 @@ export function Hero() {
           transition={{ duration: 0.6 }}
           className="flex flex-wrap justify-between gap-2 label text-ink/70"
         >
-          <span>Departure hall · Terminal Frontend</span>
-          <ViewportReadout />
+          <span>Departure hall</span>
+          {/* <ViewportReadout /> */}
         </motion.div>
 
         <div className="mt-10 grid items-center gap-14 lg:mt-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16">

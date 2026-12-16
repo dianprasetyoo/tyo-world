@@ -92,7 +92,8 @@ export function Toolkit() {
         <div className="grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
           <Reveal className="space-y-8">
             <p className="max-w-sm text-lg leading-relaxed text-pretty">
-              Everything I reach for when building on the web and on mobile. Go ahead —
+              Everything I reach for when building on the web, on mobile, and on the server behind
+              them. Go ahead —
               <span className="font-serif text-xl italic"> rearrange the stickers,</span> or open
               the bag to see what else comes along.
             </p>

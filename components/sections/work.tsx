@@ -13,12 +13,14 @@ import Link from "next/link";
 import { useState } from "react";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { projects } from "@/data/projects";
+import { getCover, projects } from "@/data/projects";
 import { EASE_OUT } from "@/lib/motion";
 import { cn, pad } from "@/lib/utils";
 import type { Platform, Project } from "@/types";
 
-const FILTERS = ["All", "Web", "Mobile"] as const satisfies readonly ("All" | Platform)[];
+const FILTERS = ["All", "Web", "Mobile", "Backend"] as const satisfies readonly (
+  "All" | Platform
+)[];
 type Filter = (typeof FILTERS)[number];
 
 type CursorPreviewProps = {
@@ -29,7 +31,7 @@ type CursorPreviewProps = {
 
 /** Floating cover image that trails the pointer while a row is hovered (desktop only). */
 function CursorPreview({ project, x, y }: CursorPreviewProps) {
-  const cover = project?.images[0];
+  const cover = project ? getCover(project) : undefined;
 
   return (
     <motion.div
@@ -56,7 +58,15 @@ function CursorPreview({ project, x, y }: CursorPreviewProps) {
                 transition={{ duration: 0.45, ease: EASE_OUT }}
                 className="absolute inset-0"
               >
-                <Image src={cover.src} alt="" fill sizes="320px" className="object-cover" />
+                <Image
+                  src={cover.src}
+                  alt=""
+                  fill
+                  sizes="320px"
+                  placeholder={cover.blurDataURL ? "blur" : "empty"}
+                  blurDataURL={cover.blurDataURL}
+                  className="object-cover object-top"
+                />
               </motion.div>
             </AnimatePresence>
           </motion.div>

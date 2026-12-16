@@ -1,6 +1,6 @@
 # tyo-world
 
-Personal website and portfolio of Dian Prasetyo, Senior Software Engineer (Frontend & Mobile). The career is told as a journey in chapters: a boarding-pass hero, a scroll-driven route of career chapters, a project index, and project pages with image galleries.
+Personal website and portfolio of Dian Prasetyo, Senior Software Engineer (Fullstack, Web & Mobile). The career is told as a journey in chapters: a boarding-pass hero, a scroll-driven route of career chapters, a project index, and project pages with image galleries.
 
 ## Stack
 

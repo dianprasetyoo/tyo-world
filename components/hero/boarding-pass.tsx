@@ -152,7 +152,7 @@ function Front({
 
           <div className="grid grid-cols-2 gap-3 border-t border-dashed border-ink/25 pt-4 sm:grid-cols-4">
             <Field label="Class">Senior</Field>
-            <Field label="Seat">Frontend</Field>
+            <Field label="Seat">Fullstack</Field>
             <Field label="Gate">Web + Mobile</Field>
             <Field label="Flight time">{site.experience} years</Field>
           </div>
@@ -200,7 +200,7 @@ function Back() {
   const links = [
     { label: "Email", href: `mailto:${site.email}`, detail: site.email },
     ...socials.map((social) => ({ label: social.label, href: social.href, detail: social.handle })),
-    { label: "Résumé", href: site.resume, detail: "PDF" },
+    // { label: "Résumé", href: site.resume, detail: "PDF" },
   ];
 
   return (

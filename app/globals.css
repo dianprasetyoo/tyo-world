@@ -93,6 +93,25 @@
 
 @theme {
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Runway lights: each light flashes in turn, delayed by its index. */
+  --animate-chase: chase 2.4s ease-out infinite;
+
+  @keyframes chase {
+    0%,
+    100% {
+      opacity: 0.35;
+      transform: scale(1);
+    }
+    6% {
+      opacity: 1;
+      transform: scale(1.6);
+    }
+    22% {
+      opacity: 0.35;
+      transform: scale(1);
+    }
+  }
 }
 
 @layer base {

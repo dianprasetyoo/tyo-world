@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Reveal } from "@/components/motion/reveal";
+import { ProjectApps } from "@/components/projects/project-apps";
 import { ProjectGallery } from "@/components/projects/project-gallery";
 import { Container } from "@/components/ui/container";
-import { getProject, projects } from "@/data/projects";
+import { getCover, getProject, projects } from "@/data/projects";
 import { pad } from "@/lib/utils";
 
 export function generateStaticParams() {
@@ -17,6 +18,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
+  const cover = getCover(project);
 
   return {
     title: project.title,
@@ -24,7 +26,7 @@ export async function generateMetadata({
     openGraph: {
       title: project.title,
       description: project.summary,
-      images: project.images[0] ? [project.images[0].src] : undefined,
+      images: cover ? [cover.src] : undefined,
     },
   };
 }
@@ -84,7 +86,11 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         </Reveal>
 
         <Reveal delay={0.15} className="mt-12 md:mt-16">
-          <ProjectGallery images={project.images} />
+          {project.apps?.length ? (
+            <ProjectApps apps={project.apps} />
+          ) : (
+            <ProjectGallery images={project.images} />
+          )}
         </Reveal>
 
         <div className="mt-20 grid gap-12 md:mt-28 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
@@ -103,7 +109,9 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           {project.highlights.length > 0 ? (
             <>
               <Reveal>
-                <h2 className="label text-muted">What I worked on</h2>
+                <h2 className="label text-muted">
+                  {project.apps?.length ? "Across every leg" : "What I worked on"}
+                </h2>
               </Reveal>
               <Reveal>
                 <ol className="border-t border-line">
