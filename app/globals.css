@@ -88,6 +88,7 @@
   --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
   --font-mono: var(--font-jetbrains), ui-monospace, Menlo, monospace;
   --font-hand: var(--font-kalam), "Comic Sans MS", cursive;
+  --font-marker: var(--font-caveat), "Comic Sans MS", cursive;
 }
 
 @theme {

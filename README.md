@@ -47,3 +47,5 @@ See [AGENTS.md](AGENTS.md) for conventions and the design concept.
 ## Credits
 
 - Suitcase open/close sounds (`public/sounds/`) are cut from ["Locking case.wav" by PasekaM](https://freesound.org/people/PasekaM/sounds/408510/) on Freesound, released under CC0.
+- Whiteboard marker sound (`public/sounds/whiteboard-marker.wav`) is cut from ["marker on whiteboard" by edctrainer](https://freesound.org/people/edctrainer/sounds/251677/) on Freesound, released under CC0.
+- Whiteboard eraser sound (`public/sounds/whiteboard-eraser.wav`) is cut from ["STE-009 Erasing a Board.wav" by wizbcn](https://freesound.org/people/wizbcn/sounds/153215/) on Freesound, licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).

@@ -8,6 +8,12 @@ export type StickyNote = {
   color: StickyNoteColor;
 };
 
+/**
+ * Scribbled in marker on the whiteboard behind the notes, two short lines; it can be erased.
+ * An arrow under the second line points down to the marker on the tray.
+ */
+export const whiteboardGreeting = ["hi there!", "leave a doodle"] as const;
+
 // TODO: these are drafts based on the CV — rewrite them in your own voice.
 export const notes: StickyNote[] = [
   {

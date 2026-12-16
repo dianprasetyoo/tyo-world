@@ -3,11 +3,12 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useRef, useState } from "react";
 import { Reveal } from "@/components/motion/reveal";
+import { Whiteboard } from "@/components/notes/whiteboard";
 import { Container } from "@/components/ui/container";
 import { PostageStamp } from "@/components/ui/postage-stamp";
 import { stamps } from "@/data/stamps";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { notes, type StickyNote, type StickyNoteColor } from "@/data/notes";
+import { notes, whiteboardGreeting, type StickyNote, type StickyNoteColor } from "@/data/notes";
 import { cn, pad } from "@/lib/utils";
 
 /** Fixed paper colors: sticky notes look the same in light and dark mode. */
@@ -20,11 +21,14 @@ const PAPER: Record<StickyNoteColor, { front: string; back: string }> = {
   lilac: { front: "bg-[#d5c4f2]", back: "bg-[#c3aeea]" },
 };
 
+/** Magnet colors, cycled across the notes. */
+const MAGNETS = ["bg-[#d6362b]", "bg-[#1f4fbf]", "bg-[#1d2433]", "bg-[#f2b134]"];
+
 /** Deterministic scatter so server and client render the same pile. */
 function scatter(index: number) {
   return {
     rotate: ((index * 47) % 13) - 6,
-    offsetY: ((index * 31) % 5) * 10,
+    offsetY: ((index * 31) % 4) * 8,
   };
 }
 
@@ -77,48 +81,53 @@ function Note({
         {/* Front */}
         <div
           className={cn(
-            "absolute inset-0 flex flex-col justify-between p-3.5 text-[#1d1a14] shadow-[0_18px_30px_-18px_rgba(0,0,0,0.55)] backface-hidden sm:p-5 md:p-6",
+            "absolute inset-0 flex flex-col justify-between p-3 text-[#1d1a14] shadow-[0_14px_22px_-14px_rgba(0,0,0,0.5)] backface-hidden sm:p-4",
             paper.front,
           )}
         >
-          <p className="font-hand text-[1.05rem] leading-[1.15] sm:text-[clamp(1.3rem,2.1vw,1.75rem)]">
+          <p className="font-hand text-[0.95rem] leading-[1.15] sm:text-[clamp(1.05rem,1.45vw,1.3rem)]">
             {note.text}
           </p>
-          <p className="flex items-center justify-between font-mono text-[0.65rem] tracking-[0.18em] uppercase opacity-60">
+          <p className="flex items-center justify-between font-mono text-[0.55rem] tracking-[0.16em] uppercase opacity-60">
             <span>Note {pad(index + 1)}</span>
             <span className="hidden sm:inline">Tap to flip ↻</span>
           </p>
           {/* Curled corner */}
           <span
             aria-hidden
-            className="absolute right-0 bottom-0 size-8 bg-[linear-gradient(135deg,transparent_50%,rgb(0_0_0/0.12)_50%)]"
+            className="absolute right-0 bottom-0 size-6 bg-[linear-gradient(135deg,transparent_50%,rgb(0_0_0/0.12)_50%)]"
           />
         </div>
 
         {/* Back */}
         <div
           className={cn(
-            "absolute inset-0 flex rotate-y-180 flex-col justify-between p-3.5 text-[#1d1a14] shadow-[0_18px_30px_-18px_rgba(0,0,0,0.55)] backface-hidden sm:p-5 md:p-6",
+            "absolute inset-0 flex rotate-y-180 flex-col justify-between p-3 text-[#1d1a14] shadow-[0_14px_22px_-14px_rgba(0,0,0,0.5)] backface-hidden sm:p-4",
             paper.back,
           )}
         >
-          <p className="font-mono text-[0.65rem] tracking-[0.18em] uppercase opacity-60">
+          <p className="font-mono text-[0.55rem] tracking-[0.16em] uppercase opacity-60">
             Where I learned it
           </p>
-          <p className="font-hand text-[0.95rem] leading-snug sm:text-[clamp(1.1rem,1.7vw,1.4rem)]">
+          <p className="font-hand text-[0.85rem] leading-snug sm:text-[clamp(0.95rem,1.2vw,1.1rem)]">
             {note.learnedAt}
           </p>
-          <p className="hidden font-mono text-[0.65rem] tracking-[0.18em] uppercase opacity-60 sm:block">
+          <p className="hidden font-mono text-[0.55rem] tracking-[0.16em] uppercase opacity-60 sm:block">
             Tap to flip back ↻
           </p>
         </div>
       </motion.div>
 
-      {/* Tape */}
+      {/* Magnet holding it to the board */}
       <span
         aria-hidden
-        className="pointer-events-none absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 -rotate-3 bg-white/55 shadow-sm backdrop-blur-[1px]"
-      />
+        className={cn(
+          "pointer-events-none absolute -top-2 left-1/2 size-5 -translate-x-1/2 rounded-full shadow-[0_3px_4px_rgb(0_0_0/0.35)]",
+          MAGNETS[index % MAGNETS.length],
+        )}
+      >
+        <span className="absolute top-1 left-1 size-1.5 rounded-full bg-white/60" />
+      </span>
     </motion.li>
   );
 }
@@ -140,19 +149,17 @@ export function Notes() {
         </SectionHeading>
 
         <Reveal className="mb-10 max-w-xl text-lg leading-relaxed text-pretty">
-          Things I picked up along the way. Drag them around, or tap one to see where I learned it.
+          Things I picked up along the way, stuck to the team whiteboard. Drag them around, tap one
+          to see where I learned it, or grab a marker and leave a doodle.
         </Reveal>
 
-        <div
-          ref={boardRef}
-          className="relative rounded-[2rem] border-2 border-dashed border-line p-4 sm:p-6 md:p-12"
-        >
-          <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-5 md:grid-cols-3 md:gap-x-8 md:gap-y-12 lg:grid-cols-4">
+        <Whiteboard greeting={whiteboardGreeting} surfaceRef={boardRef}>
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 sm:gap-x-6 md:gap-y-9 lg:grid-cols-4">
             {notes.map((note, i) => (
               <Note key={note.text} note={note} index={i} boardRef={boardRef} />
             ))}
           </ul>
-        </div>
+        </Whiteboard>
       </Container>
     </section>
   );
