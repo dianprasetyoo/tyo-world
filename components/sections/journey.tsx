@@ -13,6 +13,8 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { Container } from "@/components/ui/container";
 import { PlaneIcon } from "@/components/ui/plane-icon";
+import { PostageStamp } from "@/components/ui/postage-stamp";
+import { stamps } from "@/data/stamps";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { journey } from "@/data/journey";
 import { EASE_OUT } from "@/lib/motion";
@@ -55,7 +57,7 @@ function RouteMap({ progress }: { progress: number }) {
         <motion.path
           d={ROUTE_PATH}
           fill="none"
-          stroke="var(--signal)"
+          stroke="var(--route)"
           strokeWidth={2}
           initial={false}
           animate={{ pathLength: Math.max(progress, 0.001) }}
@@ -228,6 +230,7 @@ export function Journey() {
           index="01"
           label="Journey"
           aside={`${journey.length} chapters · ${journey[0].chapter} → now`}
+          sticker={<PostageStamp stamp={stamps.journey} rotate={7} />}
         >
           The route so far,{" "}
           <span className="font-serif font-normal italic">chapter by chapter.</span>
@@ -270,7 +273,7 @@ export function Journey() {
             <motion.span
               aria-hidden
               style={{ scaleY: lineProgress }}
-              className="absolute top-3 bottom-3 left-[11px] w-px origin-top bg-signal"
+              className="absolute top-3 bottom-3 left-[11px] w-px origin-top bg-route"
             />
             <LinePlane progress={lineProgress} />
             {journey.map((item, i) => (

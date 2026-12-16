@@ -212,7 +212,7 @@ function Flight({
         <path
           d={geometry.trail}
           fill="none"
-          stroke="var(--signal)"
+          stroke="var(--route)"
           strokeOpacity={0.35}
           strokeWidth={1.5}
           strokeDasharray="2 9"
@@ -221,7 +221,7 @@ function Flight({
         <path
           d={geometry.trail}
           fill="none"
-          stroke="var(--signal)"
+          stroke="var(--route)"
           strokeOpacity={0.6}
           strokeWidth={1.5}
           clipPath={`url(#${clipId})`}

@@ -78,7 +78,7 @@ function FlightTrack() {
     <div className="relative h-6 w-full">
       <span className="absolute inset-x-0 top-1/2 border-t border-dashed border-ink/40" />
       <motion.span
-        className="absolute inset-x-0 top-1/2 h-px origin-left bg-signal"
+        className="absolute inset-x-0 top-1/2 h-px origin-left bg-route"
         initial={{ scaleX: 0 }}
         animate={{ scaleX: 1 }}
         transition={{ duration: 2.2, delay: 1.3, ease: EASE_IN_OUT }}
@@ -112,7 +112,7 @@ function Front({
   const current = journey[journey.length - 1];
 
   return (
-    <div className="relative flex h-full flex-col overflow-hidden rounded-2xl bg-paper text-ink shadow-[0_30px_60px_-20px_rgb(0_0_0/0.6)] md:flex-row">
+    <div className="day relative flex h-full flex-col overflow-hidden rounded-2xl bg-paper text-ink shadow-[0_30px_60px_-20px_rgb(25_34_74/0.45)] md:flex-row">
       {/* Main part */}
       <div className="flex flex-1 flex-col">
         <div className="flex items-center justify-between bg-signal px-5 py-2.5 text-signal-ink">
@@ -204,7 +204,7 @@ function Back() {
   ];
 
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-2xl bg-paper text-ink shadow-[0_30px_60px_-20px_rgb(0_0_0/0.6)]">
+    <div className="day flex h-full flex-col overflow-hidden rounded-2xl bg-paper text-ink shadow-[0_30px_60px_-20px_rgb(25_34_74/0.45)]">
       {/* Magnetic stripe */}
       <div aria-hidden className="mt-5 h-9 bg-ink" />
 
@@ -223,10 +223,10 @@ function Back() {
             <ul className="mt-2 flex flex-wrap gap-1.5">
               {carryOn.map((item) => (
                 <li
-                  key={item}
+                  key={item.name}
                   className="rounded-full border border-ink/30 px-2.5 py-0.5 font-mono text-[0.7rem]"
                 >
-                  {item}
+                  {item.name}
                 </li>
               ))}
             </ul>
@@ -347,12 +347,12 @@ export function BoardingPass() {
           onClick={flipOver}
           aria-pressed={side === "back"}
           className={cn(
-            "rounded-full border border-paper/40 px-4 py-2 label text-paper transition-colors hover:bg-paper hover:text-ink",
+            "rounded-full border border-ink/40 bg-paper/40 px-4 py-2 label text-ink transition-colors hover:bg-ink hover:text-paper",
           )}
         >
           {side === "front" ? "Flip the ticket ↻" : "Back to the front ↺"}
         </button>
-        <span className="hidden label text-paper/50 sm:inline">or drag it sideways</span>
+        <span className="hidden label text-ink/60 sm:inline">or drag it sideways</span>
       </div>
     </div>
   );

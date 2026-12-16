@@ -12,9 +12,12 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { BoardingPass } from "@/components/hero/boarding-pass";
 import { DepartureBoard } from "@/components/hero/departure-board";
+import { Sky } from "@/components/hero/sky";
 import { SplitFlap } from "@/components/motion/split-flap";
 import { Container } from "@/components/ui/container";
+import { PostageStamp } from "@/components/ui/postage-stamp";
 import { site } from "@/data/site";
+import { stamps } from "@/data/stamps";
 import { EASE_OUT } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -121,12 +124,13 @@ const RUNWAY_LIGHTS = 32;
 function Runway() {
   return (
     <div aria-hidden className="relative my-14 flex items-center justify-between md:my-20">
-      <span className="absolute inset-x-0 top-1/2 border-t border-dashed border-paper/20" />
+      <span className="absolute inset-x-0 top-1/2 border-t border-dashed border-ink/25" />
       {Array.from({ length: RUNWAY_LIGHTS }, (_, i) => (
         <motion.span
           key={i}
           className={cn(
-            "relative size-1.5 rounded-full bg-signal",
+            "relative size-1.5 rounded-full",
+            Math.floor(i / 2) % 2 === 0 ? "bg-signal" : "bg-route",
             i % 2 === 1 && "hidden sm:block",
           )}
           initial={{ opacity: 0.15 }}
@@ -157,7 +161,7 @@ export function Hero() {
     <section
       ref={sectionRef}
       id="departure"
-      className="relative overflow-x-clip bg-ink pt-24 pb-20 text-paper md:pt-28 md:pb-28"
+      className="relative overflow-x-clip bg-sky pt-24 pb-20 text-ink md:pt-28 md:pb-28"
       onPointerMove={(event) => {
         if (event.pointerType !== "mouse") return;
         pointer.x.set(event.clientX);
@@ -168,18 +172,14 @@ export function Hero() {
         pointer.y.set(OFFSCREEN);
       }}
     >
-      {/* Terminal floor: a faint dot grid */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(var(--paper)_1px,transparent_1px)] bg-size-[28px_28px] opacity-[0.07]"
-      />
+      <Sky />
 
       <Container className="relative">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6 }}
-          className="flex flex-wrap justify-between gap-2 label text-paper/55"
+          className="flex flex-wrap justify-between gap-2 label text-ink/70"
         >
           <span>Departure hall · Terminal Frontend</span>
           <ViewportReadout />
@@ -187,7 +187,7 @@ export function Hero() {
 
         <div className="mt-10 grid items-center gap-14 lg:mt-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16">
           <div>
-            <p className="label text-signal">Passenger</p>
+            <p className="label text-ink/70">Passenger</p>
             <h1 className="mt-3 text-[clamp(4rem,11vw,10.5rem)] leading-[0.82] tracking-[-0.06em]">
               <motion.span className="block" style={{ x: firstX }}>
                 <MaskedWord
@@ -216,12 +216,8 @@ export function Hero() {
               transition={{ duration: 0.8, delay: 0.7, ease: EASE_OUT }}
               className="mt-10"
             >
-              <p className="mb-3 label text-paper/55">Now serving as</p>
-              <SplitFlap
-                words={site.flapWords}
-                cellClassName="bg-paper text-ink"
-                className="text-[clamp(0.8rem,1.9vw,1.2rem)]"
-              />
+              <p className="mb-3 label text-ink/70">Now serving as</p>
+              <SplitFlap words={site.flapWords} className="text-[clamp(0.8rem,1.9vw,1.2rem)]" />
             </motion.div>
 
             <motion.div
@@ -230,7 +226,7 @@ export function Hero() {
               transition={{ duration: 0.8, delay: 0.85, ease: EASE_OUT }}
               className="mt-8"
             >
-              <p className="max-w-xl text-lg leading-relaxed text-pretty text-paper/75 md:text-xl">
+              <p className="max-w-xl text-lg leading-relaxed text-pretty text-ink/85 md:text-xl">
                 {site.intro}
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
@@ -242,7 +238,7 @@ export function Hero() {
                 </a>
                 <a
                   href="#work"
-                  className="rounded-full border border-paper/40 px-5 py-3 label transition-colors hover:bg-paper hover:text-ink"
+                  className="rounded-full border border-ink/40 bg-paper/40 px-5 py-3 label transition-colors hover:bg-ink hover:text-paper"
                 >
                   See the work
                 </a>
@@ -250,7 +246,14 @@ export function Hero() {
             </motion.div>
           </div>
 
-          <BoardingPass />
+          <div className="relative">
+            <PostageStamp
+              stamp={stamps.hero}
+              rotate={-8}
+              className="absolute -top-44 left-6 hidden lg:block"
+            />
+            <BoardingPass />
+          </div>
         </div>
 
         <Runway />

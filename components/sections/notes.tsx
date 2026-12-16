@@ -4,6 +4,8 @@ import { motion, useReducedMotion } from "motion/react";
 import { useRef, useState } from "react";
 import { Reveal } from "@/components/motion/reveal";
 import { Container } from "@/components/ui/container";
+import { PostageStamp } from "@/components/ui/postage-stamp";
+import { stamps } from "@/data/stamps";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { notes, type StickyNote, type StickyNoteColor } from "@/data/notes";
 import { cn, pad } from "@/lib/utils";
@@ -125,9 +127,14 @@ export function Notes() {
   const boardRef = useRef<HTMLDivElement>(null);
 
   return (
-    <section id="notes" className="py-24 md:py-36">
+    <section id="notes" className="overflow-x-clip py-24 md:py-36">
       <Container>
-        <SectionHeading index="04" label="Notes" aside={`${pad(notes.length)} notes pinned`}>
+        <SectionHeading
+          index="04"
+          label="Notes"
+          aside={`${pad(notes.length)} notes pinned`}
+          sticker={<PostageStamp stamp={stamps.notes} rotate={-6} />}
+        >
           Notes from the road,{" "}
           <span className="font-serif font-normal italic">scribbled at the window seat.</span>
         </SectionHeading>

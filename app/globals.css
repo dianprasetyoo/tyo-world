@@ -1,31 +1,73 @@
 @import "tailwindcss";
 
 /*
- * Palette: warm ticket paper, printer ink, and one signal color borrowed from
- * transit maps. Light/dark follow the system preference.
+ * Palette "Window Seat": the view from a plane window. Cream travel-journal
+ * paper, deep indigo ink, a coral plane for "now", cobalt for routes, and a
+ * daytime sky (clouds, sun) that turns into a night sky in dark mode.
+ * Light/dark follow the system preference.
  */
 :root {
-  --paper: #f1ece1;
-  --paper-2: #e7e0d1;
-  --ink: #17150f;
-  --muted: #645e52;
-  --line: #d3c9b5;
-  --signal: #e0461b;
-  --signal-ink: #fff7ef;
+  --paper: #fbf6ec;
+  --paper-2: #f2e9d8;
+  --ink: #19224a;
+  --muted: #5a6282;
+  --line: #e3d8c4;
+  --signal: #e0401f;
+  --signal-ink: #ffffff;
+  --route: #2d63d8;
+  --sky: #cfe9f8;
+  --horizon: #fde4c9;
+  --sun: #ffc23d;
+  --cloud: #ffffff;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #12110e;
-    --paper-2: #1c1a15;
-    --ink: #eee7d9;
-    --muted: #a0978a;
-    --line: #34302a;
-    --signal: #ff6a3d;
-    --signal-ink: #1a0d06;
+    --paper: #0d1222;
+    --paper-2: #151c33;
+    --ink: #f1ece2;
+    --muted: #9ba3bb;
+    --line: #262f4b;
+    --signal: #ff6b4a;
+    --signal-ink: #1d0904;
+    --route: #7ea6ff;
+    --sky: #0f1a36;
+    --horizon: #1f2a4d;
+    --sun: #efe6cf;
+    --cloud: #8fa0cc;
     color-scheme: dark;
   }
+}
+
+/* Fixed scopes: elements that keep one look in both modes. */
+.day {
+  --paper: #fbf6ec;
+  --paper-2: #f2e9d8;
+  --ink: #19224a;
+  --muted: #5a6282;
+  --line: #e3d8c4;
+  --signal: #e0401f;
+  --signal-ink: #ffffff;
+  --route: #2d63d8;
+  --sun: #ffc23d;
+  --sky: #cfe9f8;
+  --horizon: #fde4c9;
+  --cloud: #ffffff;
+  color-scheme: light;
+}
+
+.night {
+  --paper: #fbf6ec;
+  --paper-2: #f2e9d8;
+  --ink: #19224a;
+  --muted: #5a6282;
+  --line: #e3d8c4;
+  --signal: #ff6b4a;
+  --signal-ink: #1d0904;
+  --route: #7ea6ff;
+  --sun: #ffc23d;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -36,6 +78,11 @@
   --color-line: var(--line);
   --color-signal: var(--signal);
   --color-signal-ink: var(--signal-ink);
+  --color-route: var(--route);
+  --color-sky: var(--sky);
+  --color-horizon: var(--horizon);
+  --color-sun: var(--sun);
+  --color-cloud: var(--cloud);
 
   --font-sans: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
@@ -85,4 +132,14 @@
 
 @utility label {
   @apply font-mono text-[0.7rem] tracking-[0.18em] uppercase;
+}
+
+/* Postage-stamp edge: a solid core plus a ring of punched holes. */
+.perforated {
+  --hole: 4px;
+  mask:
+    radial-gradient(circle var(--hole), #0000 96%, #000) calc(var(--hole) * -1)
+      calc(var(--hole) * -1) / calc(var(--hole) * 2.5) calc(var(--hole) * 2.5),
+    linear-gradient(#000 0 0) var(--hole) var(--hole) / calc(100% - var(--hole) * 2)
+      calc(100% - var(--hole) * 2) no-repeat;
 }

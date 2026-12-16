@@ -43,3 +43,7 @@ All content lives in typed files under [`data/`](data):
 3. The detail page at `/projects/<slug>` is generated automatically.
 
 See [AGENTS.md](AGENTS.md) for conventions and the design concept.
+
+## Credits
+
+- Suitcase open/close sounds (`public/sounds/`) are cut from ["Locking case.wav" by PasekaM](https://freesound.org/people/PasekaM/sounds/408510/) on Freesound, released under CC0.

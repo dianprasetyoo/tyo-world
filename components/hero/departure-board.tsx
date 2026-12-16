@@ -16,7 +16,10 @@ export function DepartureBoard() {
   const inView = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
 
   return (
-    <div ref={ref} className="rounded-2xl border border-paper/15 bg-black/25 p-4 md:p-7">
+    <div
+      ref={ref}
+      className="night rounded-2xl border border-paper/15 bg-ink p-4 text-paper shadow-[0_30px_60px_-30px_rgb(25_34_74/0.6)] md:p-7"
+    >
       <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3 border-b border-paper/15 pb-4">
         <h2 className="flex items-center gap-3 text-2xl font-semibold tracking-tight md:text-3xl">
           <span aria-hidden className="text-signal">

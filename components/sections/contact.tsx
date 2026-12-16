@@ -1,6 +1,8 @@
 import { Reveal } from "@/components/motion/reveal";
 import { Container } from "@/components/ui/container";
+import { PostageStamp } from "@/components/ui/postage-stamp";
 import { site, socials } from "@/data/site";
+import { stamps } from "@/data/stamps";
 
 export function Contact() {
   const links = [
@@ -9,8 +11,14 @@ export function Contact() {
   ];
 
   return (
-    <section id="contact" className="bg-ink py-24 text-paper md:py-36">
-      <Container>
+    <section
+      id="contact"
+      className="night relative overflow-x-clip bg-ink py-24 text-paper md:py-36"
+    >
+      <Container className="relative">
+        <div className="absolute top-36 right-16 hidden lg:block">
+          <PostageStamp stamp={stamps.contact} size="lg" rotate={6} />
+        </div>
         <div className="flex items-baseline justify-between gap-4 border-b border-paper/40 pb-3 label">
           <span>
             <span className="text-signal">05</span> / Next stop

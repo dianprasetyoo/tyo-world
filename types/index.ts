@@ -47,13 +47,44 @@ export type JourneyStop = {
   projectSlug?: string;
 };
 
+/** A logo as a single 24×24 SVG path plus its brand color (hex without "#"). */
+export type SkillIcon = { path: string; hex: string };
+
+export type Skill = {
+  name: string;
+  icon: SkillIcon;
+};
+
 export type SkillGroup = {
   name: string;
-  items: string[];
+  items: Skill[];
 };
 
 export type SocialLink = {
   label: string;
   handle: string;
   href: string;
+};
+
+export type StampArt = "plane" | "sunrise" | "suitcase" | "balloon" | "cloud";
+export type StampColor = "sky" | "sun" | "coral" | "cobalt" | "horizon";
+
+/** A postage stamp sticker: a small illustrated keepsake from the journey. */
+export type PostageStamp = {
+  value: string;
+  caption: string;
+  art: StampArt;
+  color: StampColor;
+  /** Text on the round ink postmark that cancels the stamp, if any. */
+  postmark?: string;
+};
+
+export type CarryOnArt =
+  "laptop" | "hoodie" | "headphones" | "duck" | "tumbler" | "sketchbook" | "phone" | "chargers";
+
+/** Something packed inside the cabin bag: what every trip of the journey brings along. */
+export type CarryOnItem = {
+  art: CarryOnArt;
+  name: string;
+  note: string;
 };
