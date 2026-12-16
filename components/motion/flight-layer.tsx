@@ -15,7 +15,15 @@ import { PlaneIcon } from "@/components/ui/plane-icon";
 import { flightLanded, flightPhases } from "@/data/flight";
 
 type SectionBox = { id: string; top: number; bottom: number };
-type Layout = { width: number; height: number; vh: number; sections: SectionBox[] };
+/** The hero runway the plane starts on, in coordinates of the flight layer. */
+type Strip = { y: number; left: number; right: number };
+type Layout = {
+  width: number;
+  height: number;
+  vh: number;
+  sections: SectionBox[];
+  takeoff: Strip | null;
+};
 
 /** Section that hides the big plane because it has its own plane on the route line. */
 const QUIET_SECTION = "journey";
@@ -39,7 +47,21 @@ function useLayout(ref: React.RefObject<HTMLDivElement | null>) {
           return { id: section.id, top: rect.top - box.top, bottom: rect.bottom - box.top };
         },
       );
-      setLayout({ width: box.width, height: box.height, vh: window.innerHeight, sections });
+      const strip = element.querySelector('[data-runway="takeoff"]')?.getBoundingClientRect();
+      const takeoff = strip
+        ? {
+            y: strip.top + strip.height / 2 - box.top,
+            left: strip.left - box.left,
+            right: strip.right - box.left,
+          }
+        : null;
+      setLayout({
+        width: box.width,
+        height: box.height,
+        vh: window.innerHeight,
+        sections,
+        takeoff,
+      });
     };
 
     const observer = new ResizeObserver(measure);
@@ -56,26 +78,62 @@ function useLayout(ref: React.RefObject<HTMLDivElement | null>) {
 
 /**
  * The flight path as functions of scroll progress `p` (0–1).
- * `y` keeps the plane at the middle of the viewport; `x` weaves between the page edges.
+ * The plane waits at the start of the hero runway, rolls along it as the runway scrolls up,
+ * lifts off into the middle of the viewport, weaves between the page edges, and finally
+ * descends toward the runway at the bottom of Contact.
  */
-function createGeometry({ width, height, vh, sections }: Layout) {
+function createGeometry({ width, height, vh, sections, takeoff }: Layout) {
   const margin = Math.max(24, Math.min(96, width * 0.07));
   const amplitude = Math.max(0, width / 2 - margin - 24);
-  const cycles = 2.25;
   const y0 = vh * 0.5;
   const y1 = Math.max(y0, height - vh * 0.5);
-  const omega = cycles * 2 * Math.PI;
+  const travel = Math.max(1, y1 - y0);
 
   const smoothstep = (t: number) => {
     const c = clamp(t, 0, 1);
     return c * c * (3 - 2 * c);
   };
+  // The cruise line: locked to the middle of the viewport.
+  const cruise = (p: number) => y0 + p * travel;
+  const descent = (p: number) => vh * 0.3 * smoothstep((p - DESCENT_FROM) / (1 - DESCENT_FROM));
 
-  // Start on the right-hand side of the hero, away from the name.
-  const x = (p: number) => width / 2 + amplitude * Math.cos(p * omega);
-  // Locked to the middle of the viewport, then a final descent toward the bottom of Contact.
-  const y = (p: number) =>
-    y0 + p * (y1 - y0) + vh * 0.3 * smoothstep((p - DESCENT_FROM) / (1 - DESCENT_FROM));
+  let x: (p: number) => number;
+  let y: (p: number) => number;
+
+  if (takeoff) {
+    // Rotation: the stretch of scroll where the plane leaves the runway for the cruise line.
+    const rotation = vh * 0.12;
+    // Roll from when the runway nears the bottom of the screen until lift-off.
+    const rollFrom = Math.max(0, takeoff.y - vh * 0.92);
+    const rollTo = Math.max(rollFrom + 1, takeoff.y - y0 + rotation);
+    const airborne = clamp(rollTo / travel, 0, 0.5);
+    // Whole half-turns after take-off, so the plane still meets Contact's runway mid-page.
+    const turns = Math.max(1, Math.round(4.5 * (1 - airborne)));
+    const omega = (turns * Math.PI) / (1 - airborne);
+    const start = takeoff.left + Math.min(96, (takeoff.right - takeoff.left) * 0.12);
+    const center = width / 2;
+
+    x = (p) => {
+      const scrolled = p * travel;
+      if (scrolled < rollTo) {
+        const t = clamp((scrolled - rollFrom) / (rollTo - rollFrom), 0, 1);
+        // Speeds up down the runway like a real take-off roll.
+        return start + (center - start) * t * t;
+      }
+      return center + amplitude * Math.sin(omega * (p - airborne));
+    };
+    // Stays on the runway until the cruise line catches up, then eases onto it.
+    y = (p) => {
+      const d = cruise(p) - takeoff.y;
+      const lift = d <= -rotation ? 0 : d >= rotation ? d : (d + rotation) ** 2 / (4 * rotation);
+      return takeoff.y + lift + descent(p);
+    };
+  } else {
+    const omega = 2.25 * 2 * Math.PI;
+    // Start on the right-hand side of the hero, away from the name.
+    x = (p) => width / 2 + amplitude * Math.cos(p * omega);
+    y = (p) => cruise(p) + descent(p);
+  }
   // Heading from a finite difference, so it follows any shape of x/y.
   const heading = (p: number) => {
     const e = 0.001;
@@ -174,14 +232,11 @@ function Flight({
     quiet ? [quiet.top - 60, quiet.top + 160, quiet.bottom - 160, quiet.bottom + 60] : [0, 1, 2, 3],
     [1, 0, 0, 1],
   );
-  // Keep the hero's first view clean: the plane takes off once the reader starts scrolling.
-  const start = geometry.y(0);
-  const takeoffOpacity = useTransform(
-    y,
-    [start + layout.vh * 0.1, start + layout.vh * 0.45],
-    [0, 1],
+  // The banner unfurls only once the plane is off the runway, so it never covers the plane there.
+  const ground = layout.takeoff?.y ?? -Infinity;
+  const bannerOpacity = useTransform(y, (value) =>
+    clamp((value - ground - 8) / (layout.vh * 0.12), 0, 1),
   );
-  const opacity = useTransform(() => Math.min(quietOpacity.get(), takeoffOpacity.get()));
 
   const [phase, setPhase] = useState(flightPhases[0]?.text ?? "");
   useMotionValueEvent(progress, "change", (value) => {
@@ -200,7 +255,7 @@ function Flight({
   return (
     <motion.div
       aria-hidden
-      style={{ opacity }}
+      style={{ opacity: quietOpacity }}
       className="pointer-events-none absolute inset-0 z-30 overflow-hidden"
     >
       <svg width={width} height={height} className="absolute inset-0">
@@ -237,12 +292,13 @@ function Flight({
           strokeOpacity={0.5}
           strokeWidth={1}
           strokeDasharray="3 3"
+          style={{ opacity: bannerOpacity }}
         />
       </svg>
 
       <motion.div
         ref={bannerRef}
-        style={{ x: bannerLeft, y: bannerCenterY }}
+        style={{ x: bannerLeft, y: bannerCenterY, opacity: bannerOpacity }}
         className="absolute top-0 left-0 -mt-4 hidden w-max max-w-[calc(100vw-1rem)] sm:block"
       >
         <motion.div

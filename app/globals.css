@@ -155,6 +155,15 @@
 }
 
 /* Postage-stamp edge: a solid core plus a ring of punched holes. */
+/* Ticket stub: half-circle notches top and bottom where the stub tears off, at --tear from the right. */
+@utility ticket-tear {
+  --notch: 7px;
+  mask:
+    radial-gradient(circle var(--notch) at calc(100% - var(--tear, 0px)) 0, #0000 97%, #000)
+      intersect,
+    radial-gradient(circle var(--notch) at calc(100% - var(--tear, 0px)) 100%, #0000 97%, #000);
+}
+
 .perforated {
   --hole: 4px;
   mask:

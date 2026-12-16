@@ -7,7 +7,6 @@ import {
   Schibsted_Grotesk,
 } from "next/font/google";
 import { MotionProvider } from "@/components/providers/motion-provider";
-import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { site } from "@/data/site";
 import "./globals.css";
@@ -67,7 +66,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <MotionProvider>
           <SiteHeader />
           <main className="flex-1">{children}</main>
-          <SiteFooter />
         </MotionProvider>
       </body>
     </html>

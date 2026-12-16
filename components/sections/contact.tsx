@@ -1,11 +1,10 @@
 import { Postcard } from "@/components/contact/postcard";
 import { Reveal } from "@/components/motion/reveal";
 import { Container } from "@/components/ui/container";
+import { Runway } from "@/components/ui/runway";
 import { contact } from "@/data/contact";
 import { site, socials } from "@/data/site";
-import { cn, pad } from "@/lib/utils";
-
-const RUNWAY_LIGHTS = 24;
+import { pad } from "@/lib/utils";
 
 /** Other ways in, drawn as small ticket stubs with a perforated tear line. */
 function ConnectingFlights() {
@@ -55,49 +54,6 @@ function ConnectingFlights() {
   );
 }
 
-/** The runway the page-long plane lands on, with approach lights chasing toward touchdown. */
-function Runway() {
-  return (
-    <div aria-hidden className="relative mt-24 md:mt-32">
-      <div className="flex items-baseline justify-between label text-paper/45">
-        <span>Final approach</span>
-        <span>
-          Touchdown<span className="hidden sm:inline"> · thanks for flying along</span>
-        </span>
-      </div>
-      <div className="relative mt-4 h-20 overflow-hidden rounded-sm bg-black/25 md:h-24">
-        {/* Threshold "piano keys" at both ends. */}
-        {["left-3", "right-3"].map((side) => (
-          <div key={side} className={cn("absolute inset-y-3 flex flex-col justify-between", side)}>
-            {Array.from({ length: 6 }, (_, i) => (
-              <span key={i} className="block h-1 w-8 bg-paper/50 md:h-1.5 md:w-12" />
-            ))}
-          </div>
-        ))}
-        {/* Dashed centerline. */}
-        <span className="absolute inset-x-16 top-1/2 -translate-y-1/2 border-t-2 border-dashed border-paper/35 md:inset-x-20 md:border-t-[3px]" />
-        {/* Edge lights. */}
-        {["top-1.5", "bottom-1.5"].map((edge) => (
-          <div key={edge} className={cn("absolute inset-x-2 flex justify-between", edge)}>
-            {Array.from({ length: RUNWAY_LIGHTS }, (_, i) => (
-              <span
-                key={i}
-                className={cn(
-                  "size-2 animate-chase rounded-full motion-reduce:animate-none motion-reduce:opacity-60",
-                  i % 2 === 1 && "hidden sm:block",
-                  i < 3 || i >= RUNWAY_LIGHTS - 3 ? "bg-signal" : "bg-sun",
-                )}
-                // Per-light delay so the flash runs from left to right.
-                style={{ animationDelay: `${(i / RUNWAY_LIGHTS) * 2.4}s` }}
-              />
-            ))}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export function Contact() {
   return (
     <section
@@ -142,7 +98,18 @@ export function Contact() {
           </Reveal>
         </div>
 
-        <Runway />
+        <Runway
+          kind="landing"
+          className="mt-24 md:mt-32"
+          labelClassName="text-paper/45"
+          tarmacClassName="bg-black/25"
+          start="Final approach"
+          end={
+            <>
+              Touchdown<span className="hidden sm:inline"> · thanks for flying along</span>
+            </>
+          }
+        />
       </Container>
     </section>
   );

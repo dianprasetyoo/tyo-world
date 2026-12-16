@@ -16,6 +16,7 @@ import { Sky } from "@/components/hero/sky";
 import { SplitFlap } from "@/components/motion/split-flap";
 import { Container } from "@/components/ui/container";
 import { PostageStamp } from "@/components/ui/postage-stamp";
+import { Runway } from "@/components/ui/runway";
 import { site } from "@/data/site";
 import { stamps } from "@/data/stamps";
 import { EASE_OUT } from "@/lib/motion";
@@ -117,30 +118,6 @@ function MaskedWord({
 
 //   return <span className="tabular-nums">Viewport {size ?? "— × —"}</span>;
 // }
-
-const RUNWAY_LIGHTS = 32;
-
-/** Approach lights that chase toward the departures board. */
-function Runway() {
-  return (
-    <div aria-hidden className="relative my-14 flex items-center justify-between md:my-20">
-      <span className="absolute inset-x-0 top-1/2 border-t border-dashed border-ink/25" />
-      {Array.from({ length: RUNWAY_LIGHTS }, (_, i) => (
-        <motion.span
-          key={i}
-          className={cn(
-            "relative size-1.5 rounded-full",
-            Math.floor(i / 2) % 2 === 0 ? "bg-signal" : "bg-route",
-            i % 2 === 1 && "hidden sm:block",
-          )}
-          initial={{ opacity: 0.15 }}
-          animate={{ opacity: [0.15, 1, 0.15] }}
-          transition={{ duration: 1.8, repeat: Infinity, delay: i * 0.05, ease: "easeInOut" }}
-        />
-      ))}
-    </div>
-  );
-}
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -256,7 +233,18 @@ export function Hero() {
           </div>
         </div>
 
-        <Runway />
+        <Runway
+          kind="takeoff"
+          className="my-14 md:my-20"
+          labelClassName="text-ink/70"
+          tarmacClassName="bg-ink shadow-[0_10px_30px_-12px_rgb(0_0_0/0.45)] dark:ring-1 dark:ring-white/10"
+          start="Runway · scroll to take off"
+          end={
+            <>
+              Cleared for departure<span className="hidden sm:inline"> · fasten your seatbelt</span>
+            </>
+          }
+        />
         <DepartureBoard />
       </Container>
     </section>
